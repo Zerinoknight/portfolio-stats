@@ -40,25 +40,26 @@ const main = chan(MAIN_CHANNEL);
 const second = chan(SECOND_CHANNEL);
 if (!main || !second) throw new Error("Channel ID not found, check your IDs");
 
-const cards = {};
+const manual = JSON.parse(await readFile("manual.json", "utf8"));
+
+const cards = { agnes: manual.cards.agnes };
 for (const [name, id] of Object.entries(VIDEOS)) {
   const s = vid(id);
   if (!s) throw new Error(`Video ID not found: ${name}`);
-  cards[name] = fmt(s.viewCount);
+  cards[name] = `${fmt(s.viewCount)} views · ${manual.cardSuffix[name]}`;
 }
-
-const manual = JSON.parse(await readFile("manual.json", "utf8"));
 
 const out = {
   updated: new Date().toISOString().slice(0, 10),
-  youtubeChannelViews: fmt(main.viewCount),
-  cards: { ...manual.cards, ...cards },
-  caseStudy: {
-    ...manual.caseStudy,
-    youtubeViews: fmt(second.viewCount),
-    youtubeSubscribers: second.subscriberCount,
-  },
   tiktokTopPost: manual.tiktokTopPost,
+  youtubeChannelViews: fmt(main.viewCount),
+  audience: manual.audience,
+  cards,
+  caseStudy: {
+    youtube: `${fmt(second.viewCount)} lifetime views · ${second.subscriberCount} subscribers · ${manual.caseStudy.youtubeWatchHours} watch hours`,
+    tiktok: manual.caseStudy.tiktok,
+    instagram: manual.caseStudy.instagram,
+  },
 };
 
 await writeFile("stats.json", JSON.stringify(out, null, 2) + "\n");
