@@ -1,5 +1,20 @@
 {
   "tiktokTopPost": "489.3K",
-  "cards": { "agnes": "489K" },
-  "caseStudy": { "tiktokViews": "37.6K", "instagramViews": "109K" }
+  "audience": {
+    "impressions": "3.2M",
+    "hoursWatched": "5,200+"
+  },
+  "cards": {
+    "agnes": "489K views · 80.9K likes · 17K saves."
+  },
+  "cardSuffix": {
+    "penny": "11.5% CTR · ~73% average viewed.",
+    "arisu": "1.9K watch hours.",
+    "peak": "3:22 average viewed on a 9-min edit."
+  },
+  "caseStudy": {
+    "tiktok": "37.6K views in the last year · 52.3% of traffic from search",
+    "instagram": "109K lifetime views · 92.9% from non-followers · 940 followers",
+    "youtubeWatchHours": "172.4 watch hours."
+  }
 }
