@@ -1,4 +1,3 @@
-js
 import { readFile, writeFile } from "node:fs/promises";
 
 const KEY = process.env.YOUTUBE_API_KEY;
